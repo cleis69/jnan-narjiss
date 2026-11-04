@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Assemble les pages : src/*.html + partials -> racine du site.
+
+Chaque page de src/ commence par un bloc de métadonnées :
+    <!--
+    title: ...
+    desc: ...
+    page: sejours
+    -->
+puis le contenu de <main>. Lancer : python3 outils/build.py
+
+Le build écrit aussi sitemap.xml, robots.txt, .nojekyll et, si l'adresse
+n'est pas en github.io, le fichier CNAME attendu par GitHub Pages.
+"""
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+# ── Adresse publique du site ─────────────────────────────────────────────
+# GitHub Pages : https://<compte>.github.io/<dépôt>/
+# Le jour d'un vrai domaine, remplacez par exemple par "https://jnannarjiss.ma/"
+# puis relancez le build.
+SITE_URL = "https://cleis69.github.io/jnan-narjiss/"
+
+ROOT = Path(__file__).resolve().parent.parent
+PARTS = Path(__file__).resolve().parent / "partials"
+SRC = ROOT / "src"
+
+ICONS = {
+    "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.3-.5-.4z"/></svg>',
+    "arrow": '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+}
+
+def icons(s):
+    return re.sub(r"\{\{icon:(\w+)\}\}", lambda m: ICONS[m.group(1)], s)
+
+def build():
+    site = SITE_URL.rstrip("/") + "/"
+    u = urlparse(site)
+    pages = []
+    head = (PARTS / "head.html").read_text()
+    header = (PARTS / "header.html").read_text()
+    footer = (PARTS / "footer.html").read_text()
+    for src in sorted(SRC.glob("*.html")):
+        raw = src.read_text()
+        m = re.match(r"\s*<!--(.*?)-->\s*", raw, re.S)
+        meta = dict(re.findall(r"^\s*(\w+):\s*(.+?)\s*$", m.group(1), re.M))
+        body = raw[m.end():]
+        page = meta.get("page", "")
+        h = re.sub(r"\{\{cur:(\w+)\}\}", lambda x: ' aria-current="page"' if x.group(1) == page else "", header)
+        is404 = src.name == "404.html"
+        url = site if src.name == "index.html" else site + src.name
+        # La 404 est servie à n'importe quelle adresse : <base> y rétablit les chemins.
+        base = f'<base href="{u.path}">\n<meta name="robots" content="noindex">\n' if is404 else ""
+        hd = (head.replace("{{title}}", meta["title"]).replace("{{desc}}", meta["desc"])
+                  .replace("{{url}}", url).replace("{{site}}", site).replace("{{base}}", base))
+        if not is404:
+            pages.append(url)
+        out = (
+            '<!doctype html>\n<html lang="fr">\n<head>\n' + hd + "</head>\n<body>\n"
+            + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + "</body>\n</html>\n"
+        )
+        (ROOT / src.name).write_text(icons(out))
+        print("✓", src.name)
+
+    today = date.today().isoformat()
+    urls = "".join(f"  <url><loc>{x}</loc><lastmod>{today}</lastmod></url>\n" for x in pages)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n")
+    (ROOT / ".nojekyll").write_text("")
+    cname = ROOT / "CNAME"
+    if u.hostname.endswith("github.io"):
+        cname.unlink(missing_ok=True)
+    else:
+        cname.write_text(u.hostname + "\n")
+        print("✓ CNAME", u.hostname)
+    print("✓ sitemap.xml, robots.txt —", site)
+
+if __name__ == "__main__":
+    build()

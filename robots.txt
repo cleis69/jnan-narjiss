@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cleis69.github.io/jnan-narjiss/sitemap.xml

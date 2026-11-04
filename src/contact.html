@@ -1,0 +1,96 @@
+<!--
+title: Contact & demande de séjour — Jnan Narjiss, vallée de l’Ourika
+desc: Demandez votre séjour à Jnan Narjiss : choisissez votre expérience, le nombre de voyageurs et vos dates. Réponse par WhatsApp ou e-mail.
+page: contact
+-->
+<section class="page-head" style="padding-bottom:1rem">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Accueil</a> / Contact</p>
+    <p class="eyebrow">Demande de séjour</p>
+    <h1>Parlons de votre séjour.</h1>
+    <p class="lead">Remplissez ces quelques champs : votre message part tout prêt sur WhatsApp ou par e-mail. Aucune donnée n’est enregistrée sur ce site.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:2.5rem">
+  <div class="wrap contact-grid">
+    <form class="form" id="demande" novalidate>
+      <fieldset class="field field--full">
+        <legend>Vous êtes</legend>
+        <div class="chips">
+          <label><input type="radio" name="profil" value="Voyageur" checked><span>Voyageur</span></label>
+          <label><input type="radio" name="profil" value="Agence / professionnel"><span>Agence / professionnel</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="sejour">Séjour</label>
+        <select id="sejour" name="sejour">
+          <option value="Vivre Ourika">Vivre Ourika · 2J/1N</option>
+          <option value="Deux Vallées">Deux Vallées · 2J/1N</option>
+          <option value="Vivre l’Atlas autrement">Vivre l’Atlas autrement · 4J/3N</option>
+          <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="voyageurs">Nombre de voyageurs</label>
+        <select id="voyageurs" name="voyageurs">
+          <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+        </select>
+      </div>
+
+      <div class="field field--full">
+        <label for="dates">Dates souhaitées <span class="hint">— même approximatives</span></label>
+        <input id="dates" name="dates" type="text" placeholder="Ex. : du 12 au 14 mars 2026">
+      </div>
+
+      <fieldset class="field field--full">
+        <legend>À prévoir <span class="hint">— facultatif</span></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="besoins" value="transfert Marrakech / aéroport"><span>Transfert Marrakech / aéroport</span></label>
+          <label><input type="checkbox" name="besoins" value="allergies ou régime alimentaire"><span>Allergies ou régime</span></label>
+          <label><input type="checkbox" name="besoins" value="marche très douce"><span>Marche très douce</span></label>
+          <label><input type="checkbox" name="besoins" value="enfants dans le groupe"><span>Enfants dans le groupe</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="societe">Agence / société <span class="hint">— si professionnel</span></label>
+        <input id="societe" name="societe" type="text" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="tel">Téléphone / WhatsApp</label>
+        <input id="tel" name="tel" type="tel" autocomplete="tel">
+      </div>
+
+      <div class="field field--full">
+        <label for="message">Message <span class="hint">— facultatif</span></label>
+        <textarea id="message" name="message" placeholder="Une envie particulière, une question…"></textarea>
+      </div>
+
+      <div class="form__actions">
+        <button class="btn btn--wa" type="submit" data-via="wa">{{icon:wa}} Envoyer sur WhatsApp</button>
+        <button class="btn btn--ghost" type="submit" data-via="mail">{{icon:mail}} Envoyer par e-mail</button>
+      </div>
+    </form>
+
+    <aside class="contact-card">
+      <h2>Coopérative touristique Jnan Narjiss</h2>
+      <dl>
+        <div><dt>Adresse</dt><dd>Aghbalo — Vallée de l’Ourika<br>Asni · Haut Atlas, Maroc</dd></div>
+        <div><dt>Téléphone / WhatsApp</dt><dd><a href="https://wa.me/212624487810" target="_blank" rel="noopener">+212 624 487 810</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:jnannarjiss@gmail.com">jnannarjiss@gmail.com</a></dd></div>
+        <div><dt>Bon à savoir</dt><dd class="muted">Réservation recommandée à J-7. Acompte de 30 % à la réservation, solde à J-7.</dd></div>
+      </dl>
+      <p style="margin:1.5rem 0 0"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Aghbalo%20Ourika%20Maroc" target="_blank" rel="noopener">Voir Aghbalo sur la carte {{icon:arrow}}</a></p>
+    </aside>
+  </div>
+</section>

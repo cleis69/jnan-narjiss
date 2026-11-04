@@ -16,9 +16,6 @@ Double-clique sur `index.html`. Tu dois voir :
 - la carte du séjour signature, qui trace l'itinéraire jour après jour
 - des prix qui changent quand tu cliques **2 / 4 / 6 voyageurs**
 
-> En double-clic, quelques navigateurs bloquent certains effets. Pour voir le site exactement
-> comme en ligne : `python3 -m http.server` dans le dossier, puis `http://localhost:8000`.
-
 ---
 
 # Étape 2 — Ajouter le dossier dans GitHub Desktop (2 min)

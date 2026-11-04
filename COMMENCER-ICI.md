@@ -11,9 +11,13 @@ Le dossier est déjà un dépôt Git prêt à publier, sur la branche `main`.
 
 Double-clique sur `index.html`. Tu dois voir :
 
-- la vallée de l'Ourika en grand, avec le titre « L'Atlas, à la mesure d'une maison. »
-- les 3 séjours en cartes de couleur (olive, rouille, bleu)
-- sur **Séjours**, des prix qui changent quand tu cliques **2 / 4 / 6 voyageurs**
+- un fond vert jade, le titre « L'Atlas, à la mesure d'une maison. » et la vallée de l'Ourika
+- un fil jaune qui se dessine quand tu fais défiler la page
+- la carte du séjour signature, qui trace l'itinéraire jour après jour
+- des prix qui changent quand tu cliques **2 / 4 / 6 voyageurs**
+
+> En double-clic, quelques navigateurs bloquent certains effets. Pour voir le site exactement
+> comme en ligne : `python3 -m http.server` dans le dossier, puis `http://localhost:8000`.
 
 ---
 
@@ -107,7 +111,7 @@ Dis-le clairement au client :
 > « Les images donnent le ton et la mise en page. Elles seront remplacées par
 > de vraies photos de la maison et des familles : c'est ce dont j'ai besoin de votre côté. »
 
-Fais-lui aussi valider ces trois points (détails dans `SITE.md`) :
-- « À 1 h de Marrakech »
+Fais-lui aussi valider ces points (détails dans `SITE.md`) :
+- la distance depuis Marrakech (retirée du site en attendant)
 - les prix publics de l'affiche
 - ce qui est inclus ou non (transport, repas)

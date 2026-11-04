@@ -5,92 +5,304 @@
   var WA = "212624487810";
   var MAIL = "jnannarjiss@gmail.com";
   var PAX_KEY = "jn-pax";
+  var PAX = [2, 4, 6];
+  var root = document.documentElement;
+  var body = document.body;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.documentElement.classList.add("js");
+  root.classList.add("js");
 
-  /* En-tête : filet au défilement ----------------------------------------- */
-  var header = document.querySelector(".header");
-  if (header) {
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var fmt = function (n) { return Math.round(n).toLocaleString("fr-FR").replace(/[   ]/g, " ") + " DH"; };
+  var waUrl = function (text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); };
+
+  /* En-tête ---------------------------------------------------------------- */
+  var header = $(".header");
+  var onScrollHeader = function () { if (header) header.classList.toggle("is-scrolled", window.scrollY > 24); };
+  onScrollHeader();
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
 
   /* Menu mobile ------------------------------------------------------------ */
-  var burger = document.querySelector(".burger");
-  var nav = document.getElementById("nav");
+  var burger = $(".burger");
+  var nav = $("#nav");
   if (burger && nav) {
     var setOpen = function (open) {
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
       nav.classList.toggle("is-open", open);
+      body.classList.toggle("menu-open", open);
     };
-    burger.addEventListener("click", function () {
-      setOpen(burger.getAttribute("aria-expanded") !== "true");
-    });
+    burger.addEventListener("click", function () { setOpen(burger.getAttribute("aria-expanded") !== "true"); });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    window.matchMedia("(min-width: 1061px)").addEventListener("change", function (m) { if (m.matches) setOpen(false); });
   }
 
   /* Apparitions ------------------------------------------------------------ */
-  var reveals = document.querySelectorAll(".reveal");
+  var reveals = $$(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* Liens WhatsApp --------------------------------------------------------- */
-  function waUrl(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
-
   /* Prix selon le nombre de voyageurs -------------------------------------- */
-  var PAX = [2, 4, 6];
-  var fmt = function (n) { return n.toLocaleString("fr-FR").replace(/ | /g, " ") + " DH"; };
-
   function readPax() {
     try { var v = parseInt(localStorage.getItem(PAX_KEY), 10); if (PAX.indexOf(v) > -1) return v; } catch (e) {}
     return 2;
   }
   function savePax(v) { try { localStorage.setItem(PAX_KEY, String(v)); } catch (e) {} }
+  var prices = function (el) { return el.dataset.prices.split(",").map(Number); };
 
-  function applyPax(pax) {
-    var idx = PAX.indexOf(pax);
-
-    document.querySelectorAll(".pax__group button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(parseInt(b.dataset.pax, 10) === pax));
-    });
-    document.querySelectorAll("[data-prices]").forEach(function (el) {
-      var p = el.dataset.prices.split(",").map(Number);
-      el.textContent = fmt(p[idx]);
-    });
-    document.querySelectorAll("[data-pax-label]").forEach(function (el) {
-      el.textContent = pax + " voyageurs";
-    });
-    document.querySelectorAll(".grille tr[data-pax]").forEach(function (tr) {
-      tr.classList.toggle("is-active", parseInt(tr.dataset.pax, 10) === pax);
-    });
-    document.querySelectorAll("[data-wa-pack]").forEach(function (a) {
-      a.href = waUrl(
-        "Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + a.dataset.waPack +
-        " » pour " + pax + " voyageurs. Quelles sont vos disponibilités ?"
-      );
-    });
+  function tween(el, to, animate) {
+    var from = parseFloat(el.dataset.v);
+    el.dataset.v = to;
+    if (!animate || reduce || isNaN(from) || from === to) { el.textContent = fmt(to); return; }
+    var t0 = performance.now(), d = 520;
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (k < 1 && el.dataset.v == to) requestAnimationFrame(step);
+    })(t0);
   }
 
   var current = readPax();
-  applyPax(current);
-  document.querySelectorAll(".pax__group button").forEach(function (b) {
+
+  function applyPax(pax, animate) {
+    var idx = PAX.indexOf(pax);
+    $$("button[data-pax]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(parseInt(b.dataset.pax, 10) === pax));
+    });
+    $$("strong[data-prices]").forEach(function (el) { tween(el, prices(el)[idx], animate); });
+    $$("[data-pax-label]").forEach(function (el) { el.textContent = pax + " voyageurs"; });
+    $$("[data-wa-pack]").forEach(function (a) {
+      a.href = waUrl("Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + a.dataset.waPack +
+        " » pour " + pax + " voyageurs. Quelles sont vos disponibilités ?");
+    });
+    updateBar();
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pax]");
+    if (!b) return;
+    current = parseInt(b.dataset.pax, 10);
+    savePax(current);
+    applyPax(current, true);
+  });
+
+  /* Barre de réservation (mobile) ------------------------------------------ */
+  var bar = $(".bar");
+  var barMode = body.dataset.bar || "question";
+  var activeFiche = null;
+
+  function updateBar() {
+    if (!bar) return;
+    var k = $("[data-bar-k]", bar), v = $("[data-bar-v]", bar), go = $("[data-bar-go]", bar), lbl = $("[data-bar-label]", bar);
+    var idx = PAX.indexOf(current);
+    if (activeFiche) {
+      var p = prices(activeFiche)[idx];
+      k.textContent = activeFiche.dataset.pack;
+      v.textContent = fmt(p) + " / pers. · " + current + " voy.";
+      lbl.textContent = "Réserver";
+      go.href = waUrl("Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + activeFiche.dataset.pack +
+        " » pour " + current + " voyageurs. Quelles sont vos disponibilités ?");
+    } else if (barMode === "home") {
+      var all = $$(".card [data-prices]").map(function (el) { return prices(el)[idx]; });
+      k.textContent = "3 séjours · " + current + " voyageurs";
+      v.textContent = "Dès " + fmt(Math.min.apply(null, all)) + " / pers.";
+      lbl.textContent = "Réserver";
+      go.href = waUrl("Bonjour Jnan Narjiss, nous sommes " + current + " voyageurs et souhaitons réserver un séjour. Quelles sont vos disponibilités ?");
+    } else {
+      k.textContent = "Une question ?";
+      v.textContent = "Écrivez-nous sur WhatsApp";
+      lbl.textContent = "WhatsApp";
+      go.href = "https://wa.me/" + WA;
+    }
+  }
+
+  if (bar && barMode !== "off") {
+    var hideZones = $$(".hero, .cta, .footer");
+    var inZone = new Set();
+    var syncBar = function () {
+      var past = window.scrollY > window.innerHeight * 0.5;
+      bar.classList.toggle("is-on", past && inZone.size === 0);
+    };
+    if ("IntersectionObserver" in window) {
+      var zo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) inZone.add(en.target); else inZone.delete(en.target); });
+        syncBar();
+      }, { threshold: 0.12 });
+      hideZones.forEach(function (z) { zo.observe(z); });
+    }
+    window.addEventListener("scroll", syncBar, { passive: true });
+    syncBar();
+  } else if (bar) {
+    bar.remove();
+    bar = null;
+  }
+
+  /* Séjours : fiche active (sous-navigation + barre) ------------------------ */
+  var fiches = $$(".fiche[data-pack]");
+  if (fiches.length && "IntersectionObserver" in window) {
+    var links = $$(".jump a");
+    var fo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        activeFiche = en.target;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.classList.toggle("is-on", on);
+          if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
+            a.parentNode.scrollTo({ left: a.offsetLeft - a.parentNode.offsetLeft - 16, behavior: reduce ? "auto" : "smooth" });
+          }
+        });
+        updateBar();
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    fiches.forEach(function (f) { fo.observe(f); });
+    var after = $("#comparer");
+    if (after) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && en.boundingClientRect.top < window.innerHeight * 0.5) {
+            activeFiche = null;
+            links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#comparer"); });
+            updateBar();
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" }).observe(after);
+    }
+  }
+
+  applyPax(current, false);
+
+  /* Choisir un séjour ------------------------------------------------------ */
+  var cards = $(".cards");
+  var guide = $$(".guide button[data-match]");
+  guide.forEach(function (b) {
     b.addEventListener("click", function () {
-      current = parseInt(b.dataset.pax, 10);
-      savePax(current);
-      applyPax(current);
+      var on = b.getAttribute("aria-pressed") !== "true";
+      guide.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b && on)); });
+      $$(".card[data-card]").forEach(function (c) {
+        var match = c.dataset.card === b.dataset.match;
+        c.classList.toggle("is-match", on && match);
+        c.classList.toggle("is-dim", on && !match);
+        if (on && match && cards && cards.scrollWidth > cards.clientWidth) {
+          cards.scrollTo({ left: c.offsetLeft - cards.offsetLeft - parseFloat(getComputedStyle(cards).paddingLeft), behavior: reduce ? "auto" : "smooth" });
+        }
+      });
     });
   });
+
+  /* Points du carrousel (mobile) */
+  var dots = $$(".dots i");
+  if (cards && dots.length) {
+    var syncDots = function () {
+      var items = cards.children, best = 0, bestD = Infinity;
+      for (var i = 0; i < items.length; i++) {
+        var d = Math.abs(items[i].offsetLeft - cards.offsetLeft - cards.scrollLeft - parseFloat(getComputedStyle(cards).paddingLeft));
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      dots.forEach(function (dot, i) { dot.classList.toggle("is-on", i === best); });
+    };
+    cards.addEventListener("scroll", syncDots, { passive: true });
+    syncDots();
+  }
+
+  /* Récit sur carte -------------------------------------------------------- */
+  var map = $(".map");
+  var days = $$(".day[data-day]");
+  if (map && days.length && "IntersectionObserver" in window) {
+    var pins = $$(".pin[data-days]", map);
+    var setDay = function (n) {
+      map.dataset.day = n;
+      days.forEach(function (d) { d.classList.toggle("is-active", d.dataset.day === n); });
+      pins.forEach(function (p) { p.classList.toggle("is-on", p.dataset.days.split(",").indexOf(n) > -1); });
+    };
+    setDay("0");
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setDay(en.target.dataset.day); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    days.forEach(function (d) { dio.observe(d); });
+  }
+
+  /* Le fil ----------------------------------------------------------------- */
+  var main = $("main");
+  var tps = $$(".tp");
+  if (main && tps.length > 1 && "getTotalLength" in SVGPathElement.prototype) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    var path = document.createElementNS(NS, "path");
+    var tip = document.createElementNS(NS, "circle");
+    svg.setAttribute("class", "thread");
+    svg.setAttribute("aria-hidden", "true");
+    tip.setAttribute("r", "4.5");
+    svg.appendChild(path); svg.appendChild(tip);
+    main.prepend(svg);
+
+    var len = 0, samples = [], top0 = 0, ticking = false;
+
+    var layout = function () {
+      var mr = main.getBoundingClientRect();
+      top0 = mr.top + window.scrollY;
+      var w = main.clientWidth, h = main.scrollHeight;
+      svg.setAttribute("width", w); svg.setAttribute("height", h);
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      var p = tps.map(function (t) { var r = t.getBoundingClientRect(); return [r.left - mr.left, r.top - mr.top]; });
+      var d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+      for (var i = 0; i < p.length - 1; i++) {
+        var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+        var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+        var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += " C" + c1[0].toFixed(1) + " " + c1[1].toFixed(1) + " " + c2[0].toFixed(1) + " " + c2[1].toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+      }
+      path.setAttribute("d", d);
+      len = path.getTotalLength();
+      path.style.strokeDasharray = len + " " + len;
+      samples = [];
+      var maxY = -Infinity, N = 400;
+      for (var s = 0; s <= N; s++) {
+        var l = len * s / N, pt = path.getPointAtLength(l);
+        maxY = Math.max(maxY, pt.y);
+        samples.push([l, maxY]);
+      }
+      draw();
+    };
+
+    var draw = function () {
+      ticking = false;
+      if (!len) return;
+      var drawn = len;
+      if (!reduce) {
+        var target = window.scrollY + window.innerHeight * 0.62 - top0;
+        var lo = 0, hi = samples.length - 1;
+        if (target <= samples[0][1]) drawn = 0;
+        else if (target < samples[hi][1]) {
+          while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (samples[mid][1] < target) lo = mid; else hi = mid; }
+          var a = samples[lo], b = samples[hi], k = (target - a[1]) / Math.max(1, b[1] - a[1]);
+          drawn = a[0] + (b[0] - a[0]) * k;
+        }
+      }
+      path.style.strokeDashoffset = String(len - drawn);
+      var pt = path.getPointAtLength(Math.max(0.01, drawn));
+      tip.setAttribute("cx", pt.x); tip.setAttribute("cy", pt.y);
+      tip.style.opacity = drawn > 1 && drawn < len - 1 ? "1" : "0";
+    };
+
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+    var relayout = function () { requestAnimationFrame(layout); };
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(main);
+    else window.addEventListener("resize", relayout);
+    window.addEventListener("load", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    layout();
+  }
 
   /* Formulaire de demande → WhatsApp ou e-mail ----------------------------- */
   var form = document.getElementById("demande");
@@ -100,9 +312,8 @@
     if (preset && form.sejour) {
       Array.prototype.forEach.call(form.sejour.options, function (o) { if (o.value === preset) o.selected = true; });
     }
-    var profil = params.get("profil");
-    if (profil === "agence" && form.profil) {
-      form.querySelectorAll('input[name="profil"]').forEach(function (r) { r.checked = r.value === "Agence / professionnel"; });
+    if (params.get("profil") === "agence") {
+      $$('input[name="profil"]', form).forEach(function (r) { r.checked = r.value === "Agence / professionnel"; });
     }
     if (form.voyageurs) form.voyageurs.value = String(current);
 
@@ -130,16 +341,16 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var via = e.submitter && e.submitter.dataset.via;
-      var body = build();
+      var text = build();
       if (via === "mail") {
         var subject = "Demande de séjour — " + (form.sejour.value || "Jnan Narjiss");
-        location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       } else {
-        window.open(waUrl(body), "_blank", "noopener");
+        window.open(waUrl(text), "_blank", "noopener");
       }
     });
   }
 
   /* Année ------------------------------------------------------------------ */
-  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

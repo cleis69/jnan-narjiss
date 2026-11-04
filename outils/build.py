@@ -59,7 +59,9 @@ def build():
         if not is404:
             pages.append(url)
         out = (
-            '<!doctype html>\n<html lang="fr">\n<head>\n' + hd + "</head>\n<body>\n"
+            '<!doctype html>\n<html lang="fr">\n<head>\n' + hd + "</head>\n"
+            + "<body" + (f' class="{meta["body"]}"' if meta.get("body") else "")
+            + (f' data-bar="{meta["bar"]}"' if meta.get("bar") else "") + ">\n"
             + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + "</body>\n</html>\n"
         )
         (ROOT / src.name).write_text(icons(out))

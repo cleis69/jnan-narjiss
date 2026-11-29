@@ -351,6 +351,41 @@
     });
   }
 
+  /* Héros : vidéo de Bouchra (muette en boucle, son au clic) ---------------- */
+  var film = $(".hero__film");
+  if (film) {
+    var hv = $("video", film), snd = $(".hero__sound", film), bar = $(".hero__progress span", film);
+    var heard = false;
+    if (hv && bar) {
+      var tick = function () {
+        if (hv.duration) bar.style.transform = "scaleX(" + (hv.currentTime / hv.duration).toFixed(4) + ")";
+        if (!hv.paused) requestAnimationFrame(tick);
+      };
+      hv.addEventListener("play", function () { requestAnimationFrame(tick); });
+      hv.addEventListener("seeked", tick);
+    }
+    if (hv && snd) {
+      var label = $("span", snd);
+      snd.addEventListener("click", function () {
+        var on = hv.muted;
+        hv.muted = !on;
+        if (on && !heard) { hv.currentTime = 0; heard = true; }
+        if (on) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
+        snd.setAttribute("aria-pressed", String(on));
+        snd.setAttribute("aria-label", on ? "Couper le son" : "Écouter Bouchra");
+        if (label) label.textContent = on ? "Couper" : "Écouter";
+      });
+    }
+  }
+
+  /* Bouton WhatsApp flottant : masqué tant que le héros est à l'écran ------- */
+  var waFloat = $(".wa-float"), heroEl = $(".hero");
+  if (waFloat && heroEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      waFloat.classList.toggle("is-hidden", entries[0].isIntersecting);
+    }, { threshold: 0.35 }).observe(heroEl);
+  }
+
   /* Vidéos ------------------------------------------------------------------ */
   // Lecteur : la vidéo ne se charge qu'au clic, puis passe aux commandes natives.
   $$(".player").forEach(function (fig) {
@@ -367,7 +402,7 @@
   // réduit les animations ou économise ses données.
   var saveData = navigator.connection && navigator.connection.saveData;
   $$("video[data-autoplay]").forEach(function (v) {
-    if (reduce || saveData) { v.autoplay = false; v.pause(); return; }
+    if (reduce || saveData) { v.autoplay = false; v.preload = "metadata"; v.pause(); return; }
     if (!("IntersectionObserver" in window)) { v.play(); return; }
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

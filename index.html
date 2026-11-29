@@ -50,30 +50,31 @@
 </header>
 <main id="main">
 <section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
   <div class="wrap hero__grid">
-    <p class="eyebrow">Coopérative touristique · Aghbalo, vallée de l’Ourika</p>
-    <h1><span class="ln">L’Atlas,</span><span class="ln"><em>à la mesure</em></span><span class="ln">d’une maison.</span></h1>
-    <div class="hero__side">
-      <p class="lead hero__lead">Trois séjours courts au départ de Jnan Narjiss. On dort à la maison, on mange avec les familles, on marche avec ceux qui vivent ici.</p>
+    <div class="hero__text">
+      <p class="eyebrow">Jnan Narjiss · Aghbalo, vallée de l’Ourika</p>
+      <h1><span class="ln">Un Maroc qu’on ne visite pas,</span> <span class="ln"><em>mais que l’on vit.</em></span></h1>
+      <p class="lead hero__lead">Bouchra et les familles de la vallée vous accueillent deux ou quatre jours dans le Haut Atlas : la maison, la table, les sentiers.</p>
       <div class="hero__cta">
         <a class="btn btn--narcisse" href="#sejours">Voir les séjours <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--ghost" href="https://wa.me/212624487810" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.3-.5-.4z"/></svg> Nous écrire</a>
       </div>
+      <ul class="hero__facts" aria-label="L’essentiel">
+        <li>2 à 6 voyageurs</li>
+        <li>Un seul groupe à la fois</li>
+        <li>Séjours de 2 ou 4 jours</li>
+      </ul>
     </div>
-  </div>
-  <div class="hero__band">
-    
-    <img src="assets/img/atlas-crete.jpg" alt="Les crêtes du Haut Atlas dans la lumière du soir" width="1376" height="270" fetchpriority="high">
-    
-    <i class="tp" style="--x:50%;--y:92%"></i>
-  </div>
-  <div class="wrap">
-    <ul class="hero__facts" aria-label="L’essentiel">
-      <li>2 à 6 voyageurs</li>
-      <li>Un seul groupe à la fois</li>
-      <li>Séjours de 2 ou 4 jours</li>
-      <li>Familles rémunérées</li>
-    </ul>
+    <figure class="hero__film">
+      <video class="hero__video" data-autoplay autoplay muted loop playsinline preload="auto" width="720" height="1280" poster="assets/video/presentation-bouchra.jpg"><source src="assets/video/presentation-bouchra.mp4" type="video/mp4"></video>
+      <div class="hero__progress" aria-hidden="true"><span></span></div>
+      <figcaption class="hero__bar">
+        <span class="hero__who"><strong>Bouchra</strong>vous présente la maison</span>
+        <button class="hero__sound" type="button" aria-pressed="false" aria-label="Écouter Bouchra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Écouter</span></button>
+      </figcaption>
+      <i class="tp" style="--x:50%;--y:100%;--xm:104%;--ym:100%"></i>
+    </figure>
   </div>
 </section>
 
@@ -173,8 +174,6 @@
     </div>
   </div>
 </section>
-
-
 
 <section class="sec sec--nuit story" id="signature">
   <i class="tp" style="--x:2%;--y:4%;--xm:3%"></i>

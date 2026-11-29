@@ -25,7 +25,7 @@ Sur mobile, une **barre de réservation** reste en bas de l'écran. Sur la page 
 | Couleurs | jade `#173f37` (la vallée), neige `#eef0ea` (fond), narcisse `#f2b71f` (accent, le « narjiss » du nom), ardoise `#141c1a` (texte) |
 | Polices | Gambetta (titres, avec sa vraie italique) et Switzer (texte, étiquettes, prix), chargées depuis Fontshare, gratuites pour un usage commercial |
 | En-tête | transparent sur le héros, devient une capsule flottante au défilement. Bouton « Réserver » toujours visible sur ordinateur |
-| Héros | titre sur trois lignes, puis l’horizon de l’Atlas (la crête panoramique) qui sort du vert. C’est aussi l’emplacement de la future vidéo d’ambiance |
+| Héros | la phrase de Bouchra en titre (« Un Maroc qu’on ne visite pas, mais que l’on vit. ») et sa vidéo de présentation au format vertical d’origine : muette en boucle, bouton « Écouter » pour la relancer avec le son |
 | Signature | un fil jaune qui se dessine au défilement de l'accueil et passe derrière les cartes, comme un fil de tissage |
 | Carte | le séjour signature tracé jour après jour sur un schéma (Aghbalo, Asni, Imlil, Marrakech), pas à l'échelle |
 
@@ -50,22 +50,21 @@ Première publication : `COMMENCER-ICI.md`. Mises à jour et domaine : `PUBLIER.
 
 ## Vidéos
 
-Deux emplacements sont prêts sur l’accueil. Ils restent invisibles tant que le fichier n’existe pas :
+| Fichier | Source | Où |
+|---|---|---|
+| `assets/video/presentation-bouchra.mp4` (720 × 1280, 30 s, 8 Mo) + `.jpg` (affiche) | reel 1 « Le vrai Maroc », `ultravision-videos/jnan-narjiss-reels/renders/` | héros de l’accueil |
 
-| Fichier | Ce qui apparaît |
-|---|---|
-| `assets/video/bouchra.mp4` | section « Rencontrez Bouchra » : lecteur avec affiche, son, lecture au clic (format vertical ou horizontal détecté tout seul) |
-| `assets/video/hero.mp4` | boucle muette dans l’horizon du héros, à la place du panorama |
+La vidéo démarre muette (les sous-titres sont incrustés), se met en pause hors de l’écran, et ne se lance pas si le visiteur a réduit les animations ou active l’économie de données. L’affiche s’affiche à sa place.
 
-Pour préparer une vidéo (compression, affiche) :
+Pour préparer une autre vidéo (compression, affiche) :
 
 ```bash
-python3 outils/video.py ~/Downloads/presentation-bouchra.mov bouchra
-python3 outils/video.py ~/Downloads/rushes.mov hero --boucle --debut 4 --duree 12
-python3 outils/build.py
+python3 outils/video.py ~/chemin/video.mp4 nom --max 1280 --affiche 5.6
 ```
 
-La boucle du héros ne se lance pas si le visiteur a réduit les animations ou active l’économie de données.
+Le générateur sait aussi afficher un bloc seulement si un fichier existe (`<!--if:assets/video/x.mp4--> … <!--else--> … <!--endif-->`) et poser un lecteur (`{{player:assets/video/x.mp4|Libellé du bouton}}`).
+
+**Avant la mise en ligne publique** (voir `GUIDE.md` des reels) : accord des personnes reconnaissables dans la vidéo, notamment le grillardin et le serveur.
 
 ## Sources du contenu
 

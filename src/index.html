@@ -6,32 +6,31 @@ body: home
 bar: home
 -->
 <section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
   <div class="wrap hero__grid">
-    <p class="eyebrow">Coopérative touristique · Aghbalo, vallée de l’Ourika</p>
-    <h1><span class="ln">L’Atlas,</span><span class="ln"><em>à la mesure</em></span><span class="ln">d’une maison.</span></h1>
-    <div class="hero__side">
-      <p class="lead hero__lead">Trois séjours courts au départ de Jnan Narjiss. On dort à la maison, on mange avec les familles, on marche avec ceux qui vivent ici.</p>
+    <div class="hero__text">
+      <p class="eyebrow">Jnan Narjiss · Aghbalo, vallée de l’Ourika</p>
+      <h1><span class="ln">Un Maroc qu’on ne visite pas,</span> <span class="ln"><em>mais que l’on vit.</em></span></h1>
+      <p class="lead hero__lead">Bouchra et les familles de la vallée vous accueillent deux ou quatre jours dans le Haut Atlas : la maison, la table, les sentiers.</p>
       <div class="hero__cta">
         <a class="btn btn--narcisse" href="#sejours">Voir les séjours {{icon:arrow}}</a>
         <a class="btn btn--ghost" href="https://wa.me/212624487810" target="_blank" rel="noopener">{{icon:wa}} Nous écrire</a>
       </div>
+      <ul class="hero__facts" aria-label="L’essentiel">
+        <li>2 à 6 voyageurs</li>
+        <li>Un seul groupe à la fois</li>
+        <li>Séjours de 2 ou 4 jours</li>
+      </ul>
     </div>
-  </div>
-  <div class="hero__band">
-    <!--if:assets/video/hero.mp4-->
-    <video data-autoplay autoplay muted loop playsinline preload="metadata" poster="assets/video/hero.jpg" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4"></video>
-    <!--else-->
-    <img src="assets/img/atlas-crete.jpg" alt="Les crêtes du Haut Atlas dans la lumière du soir" width="1376" height="270" fetchpriority="high">
-    <!--endif-->
-    <i class="tp" style="--x:50%;--y:92%"></i>
-  </div>
-  <div class="wrap">
-    <ul class="hero__facts" aria-label="L’essentiel">
-      <li>2 à 6 voyageurs</li>
-      <li>Un seul groupe à la fois</li>
-      <li>Séjours de 2 ou 4 jours</li>
-      <li>Familles rémunérées</li>
-    </ul>
+    <figure class="hero__film">
+      <video class="hero__video" data-autoplay autoplay muted loop playsinline preload="auto" width="720" height="1280" poster="assets/video/presentation-bouchra.jpg"><source src="assets/video/presentation-bouchra.mp4" type="video/mp4"></video>
+      <div class="hero__progress" aria-hidden="true"><span></span></div>
+      <figcaption class="hero__bar">
+        <span class="hero__who"><strong>Bouchra</strong>vous présente la maison</span>
+        <button class="hero__sound" type="button" aria-pressed="false" aria-label="Écouter Bouchra">{{icon:sound}}<span>Écouter</span></button>
+      </figcaption>
+      <i class="tp" style="--x:50%;--y:100%;--xm:104%;--ym:100%"></i>
+    </figure>
   </div>
 </section>
 
@@ -131,21 +130,6 @@ bar: home
     </div>
   </div>
 </section>
-
-<!--if:assets/video/bouchra.mp4-->
-<section class="sec film-sec" id="bouchra">
-  <i class="tp" style="--x:97%;--y:50%;--xm:96%"></i>
-  <div class="wrap film">
-    <div class="film__text">
-      <p class="eyebrow reveal">En vidéo</p>
-      <h2 class="h2 reveal" data-d="1">Rencontrez Bouchra.</h2>
-      <p class="lead reveal" data-d="2">Elle vous présente Jnan Narjiss et la vallée de l’Ourika.</p>
-      <a class="link reveal" data-d="3" href="maison.html">Découvrir la maison {{icon:arrow}}</a>
-    </div>
-    <div class="film__media reveal" data-d="1">{{player:assets/video/bouchra.mp4|Lire la vidéo de présentation}}</div>
-  </div>
-</section>
-<!--endif-->
 
 <section class="sec sec--nuit story" id="signature">
   <i class="tp" style="--x:2%;--y:4%;--xm:3%"></i>

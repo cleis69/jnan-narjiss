@@ -43,6 +43,8 @@ def main():
     ap.add_argument("--boucle", action="store_true", help="boucle d'ambiance muette (héros)")
     ap.add_argument("--debut", type=float, default=0, help="début de l'extrait, en secondes")
     ap.add_argument("--duree", type=float, help="durée de l'extrait, en secondes (12 par défaut pour une boucle)")
+    ap.add_argument("--max", type=int, default=1920, help="côté le plus long, en pixels (1920 par défaut)")
+    ap.add_argument("--affiche", type=float, help="moment de l'image d'affiche, en secondes")
     a = ap.parse_args()
 
     if not shutil.which("ffmpeg"):
@@ -56,26 +58,27 @@ def main():
     w, h, total = probe(src)
     duree = a.duree or (12 if a.boucle else None)
 
-    # Côté le plus long ramené à 1920 px au maximum, dimensions paires.
-    scale = "scale='if(gt(iw,ih),min(1920,iw),-2)':'if(gt(iw,ih),-2,min(1920,ih))'"
+    # Côté le plus long ramené à --max px (1920 par défaut), dimensions paires, cadence d’origine.
+    m = a.max
+    scale = f"scale='if(gt(iw,ih),min({m},iw),-2)':'if(gt(iw,ih),-2,min({m},ih))'"
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats"]
     if a.debut:
         cmd += ["-ss", str(a.debut)]
     cmd += ["-i", str(src)]
     if duree:
         cmd += ["-t", str(duree)]
-    cmd += ["-vf", scale + ",fps=30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow",
+    cmd += ["-vf", scale, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow",
             "-profile:v", "high", "-movflags", "+faststart"]
     if a.boucle:
         cmd += ["-crf", "27", "-an"]
     else:
-        cmd += ["-crf", "23", "-c:a", "aac", "-b:a", "128k", "-ac", "2"]
+        cmd += ["-crf", "24", "-c:a", "aac", "-b:a", "112k", "-ac", "2"]
     cmd.append(str(mp4))
     print("→ Encodage…")
     subprocess.run(cmd, check=True)
 
     # Affiche : une image prise une seconde après le début de l'extrait.
-    t = min(1.0, max(0.0, (duree or total) - 0.1))
+    t = a.affiche if a.affiche is not None else min(1.0, max(0.0, (duree or total) - 0.1))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(mp4), "-frames:v", "1",
                     "-q:v", "3", str(jpg)], check=True)
 

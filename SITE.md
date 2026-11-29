@@ -52,7 +52,9 @@ Première publication : `COMMENCER-ICI.md`. Mises à jour et domaine : `PUBLIER.
 
 | Fichier | Source | Où |
 |---|---|---|
-| `assets/video/presentation-bouchra.mp4` (720 × 1280, 30 s, 8 Mo) + `.jpg` (affiche) | reel 1 « Le vrai Maroc », `ultravision-videos/jnan-narjiss-reels/renders/` | héros de l’accueil |
+| `assets/video/presentation-bouchra.mp4` (720 × 1280, 26 s, 7,3 Mo, montage du 29/11 à 16 h 39) + `.jpg` (affiche) | reel 1 « Le vrai Maroc », `ultravision-videos/jnan-narjiss-reels/renders/` | héros de l’accueil |
+
+Après un nouveau montage : relancer `outils/video.py` (même nom), puis augmenter le `?v=` du lien dans `src/index.html` et dans `main.css` pour que les navigateurs ne gardent pas l’ancienne version.
 
 La vidéo démarre muette (les sous-titres sont incrustés), se met en pause hors de l’écran, et ne se lance pas si le visiteur a réduit les animations ou active l’économie de données. L’affiche s’affiche à sa place.
 

@@ -269,7 +269,7 @@ main > section > .wrap, main > section > .cta__in { position: relative; z-index:
 /* halo coloré tiré de l'affiche de la vidéo */
 .hero__glow {
   position: absolute; z-index: -1; top: -10%; right: -15%; width: 75%; height: 120%;
-  background: url("../video/presentation-bouchra.jpg") center / cover;
+  background: url("../video/presentation-bouchra.jpg?v=2") center / cover;
   filter: blur(90px) saturate(1.4); opacity: .38;
   -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
   mask-image: radial-gradient(closest-side, #000 30%, transparent);

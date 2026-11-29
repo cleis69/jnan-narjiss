@@ -14,7 +14,32 @@
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var fmt = function (n) { return Math.round(n).toLocaleString("fr-FR").replace(/[   ]/g, " ") + " DH"; };
+  /* Textes selon la langue de la page (fr par défaut, en sous /en/) --------- */
+  var LANG = (root.lang || "fr").slice(0, 2) === "en" ? "en" : "fr";
+  var T = {
+    fr: {
+      num: "fr-FR", cur: "DH", trav: "voyageurs", travShort: "voy.", perPers: "/ pers.",
+      book: "Réserver", stays3: "3 séjours", from: "Dès",
+      waPack: function (pack, n) { return "Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + pack + " » pour " + n + " voyageurs. Quelles sont vos disponibilités ?"; },
+      waHome: function (n) { return "Bonjour Jnan Narjiss, nous sommes " + n + " voyageurs et souhaitons réserver un séjour. Quelles sont vos disponibilités ?"; },
+      qK: "Une question ?", qV: "Écrivez-nous sur WhatsApp",
+      hello: "Bonjour Jnan Narjiss,", profile: "Profil : ", stay: "Séjour : ", travellers: "Voyageurs : ",
+      dates: "Dates souhaitées : ", tbd: "à définir", needs: "À prévoir : ", subject: "Demande de séjour — ",
+      mute: "Couper", muteLabel: "Couper le son", listen: "Écouter", listenLabel: "Écouter Bouchra"
+    },
+    en: {
+      num: "en-GB", cur: "MAD", trav: "travellers", travShort: "trav.", perPers: "/ person",
+      book: "Book", stays3: "3 stays", from: "From",
+      waPack: function (pack, n) { return "Hello Jnan Narjiss, I would like to book the “" + pack + "” stay for " + n + " travellers. What dates are available?"; },
+      waHome: function (n) { return "Hello Jnan Narjiss, we are " + n + " travellers and would like to book a stay. What dates are available?"; },
+      qK: "A question?", qV: "Message us on WhatsApp",
+      hello: "Hello Jnan Narjiss,", profile: "Profile: ", stay: "Stay: ", travellers: "Travellers: ",
+      dates: "Preferred dates: ", tbd: "to be confirmed", needs: "To arrange: ", subject: "Stay request — ",
+      mute: "Mute", muteLabel: "Mute the sound", listen: "Listen", listenLabel: "Listen to Bouchra"
+    }
+  }[LANG];
+
+  var fmt = function (n) { return Math.round(n).toLocaleString(T.num).replace(/[   ]/g, " ") + " " + T.cur; };
   var waUrl = function (text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); };
 
   /* En-tête ---------------------------------------------------------------- */
@@ -80,10 +105,9 @@
       b.setAttribute("aria-pressed", String(parseInt(b.dataset.pax, 10) === pax));
     });
     $$("strong[data-prices]").forEach(function (el) { tween(el, prices(el)[idx], animate); });
-    $$("[data-pax-label]").forEach(function (el) { el.textContent = pax + " voyageurs"; });
+    $$("[data-pax-label]").forEach(function (el) { el.textContent = pax + " " + T.trav; });
     $$("[data-wa-pack]").forEach(function (a) {
-      a.href = waUrl("Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + a.dataset.waPack +
-        " » pour " + pax + " voyageurs. Quelles sont vos disponibilités ?");
+      a.href = waUrl(T.waPack(a.dataset.waPack, pax));
     });
     updateBar();
   }
@@ -108,19 +132,18 @@
     if (activeFiche) {
       var p = prices(activeFiche)[idx];
       k.textContent = activeFiche.dataset.pack;
-      v.textContent = fmt(p) + " / pers. · " + current + " voy.";
-      lbl.textContent = "Réserver";
-      go.href = waUrl("Bonjour Jnan Narjiss, je souhaite réserver le séjour « " + activeFiche.dataset.pack +
-        " » pour " + current + " voyageurs. Quelles sont vos disponibilités ?");
+      v.textContent = fmt(p) + " " + T.perPers + " · " + current + " " + T.travShort;
+      lbl.textContent = T.book;
+      go.href = waUrl(T.waPack(activeFiche.dataset.pack, current));
     } else if (barMode === "home") {
       var all = $$(".card [data-prices]").map(function (el) { return prices(el)[idx]; });
-      k.textContent = "3 séjours · " + current + " voyageurs";
-      v.textContent = "Dès " + fmt(Math.min.apply(null, all)) + " / pers.";
-      lbl.textContent = "Réserver";
-      go.href = waUrl("Bonjour Jnan Narjiss, nous sommes " + current + " voyageurs et souhaitons réserver un séjour. Quelles sont vos disponibilités ?");
+      k.textContent = T.stays3 + " · " + current + " " + T.trav;
+      v.textContent = T.from + " " + fmt(Math.min.apply(null, all)) + " " + T.perPers;
+      lbl.textContent = T.book;
+      go.href = waUrl(T.waHome(current));
     } else {
-      k.textContent = "Une question ?";
-      v.textContent = "Écrivez-nous sur WhatsApp";
+      k.textContent = T.qK;
+      v.textContent = T.qV;
       lbl.textContent = "WhatsApp";
       go.href = "https://wa.me/" + WA;
     }
@@ -313,7 +336,7 @@
       Array.prototype.forEach.call(form.sejour.options, function (o) { if (o.value === preset) o.selected = true; });
     }
     if (params.get("profil") === "agence") {
-      $$('input[name="profil"]', form).forEach(function (r) { r.checked = r.value === "Agence / professionnel"; });
+      $$('input[name="profil"]', form).forEach(function (r) { r.checked = r.hasAttribute("data-pro"); });
     }
     if (form.voyageurs) form.voyageurs.value = String(current);
 
@@ -321,13 +344,13 @@
       var f = new FormData(form);
       var besoins = f.getAll("besoins");
       var lines = [
-        "Bonjour Jnan Narjiss,",
+        T.hello,
         "",
-        "Profil : " + (f.get("profil") || "—"),
-        "Séjour : " + (f.get("sejour") || "—"),
-        "Voyageurs : " + (f.get("voyageurs") || "—"),
-        "Dates souhaitées : " + (f.get("dates") || "à définir"),
-        besoins.length ? "À prévoir : " + besoins.join(", ") : "",
+        T.profile + (f.get("profil") || "—"),
+        T.stay + (f.get("sejour") || "—"),
+        T.travellers + (f.get("voyageurs") || "—"),
+        T.dates + (f.get("dates") || T.tbd),
+        besoins.length ? T.needs + besoins.join(", ") : "",
         f.get("message") ? "\n" + f.get("message") : "",
         "",
         "— " + (f.get("nom") || "") + (f.get("societe") ? " (" + f.get("societe") + ")" : ""),
@@ -343,7 +366,7 @@
       var via = e.submitter && e.submitter.dataset.via;
       var text = build();
       if (via === "mail") {
-        var subject = "Demande de séjour — " + (form.sejour.value || "Jnan Narjiss");
+        var subject = T.subject + (form.sejour.value || "Jnan Narjiss");
         location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       } else {
         window.open(waUrl(text), "_blank", "noopener");
@@ -372,8 +395,8 @@
         if (on && !heard) { hv.currentTime = 0; heard = true; }
         if (on) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
         snd.setAttribute("aria-pressed", String(on));
-        snd.setAttribute("aria-label", on ? "Couper le son" : "Écouter Bouchra");
-        if (label) label.textContent = on ? "Couper" : "Écouter";
+        snd.setAttribute("aria-label", on ? T.muteLabel : T.listenLabel);
+        if (label) label.textContent = on ? T.mute : T.listen;
       });
     }
   }

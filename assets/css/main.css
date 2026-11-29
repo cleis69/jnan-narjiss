@@ -150,10 +150,19 @@ body:has(.subnav) .header.is-scrolled { background: var(--neige); }
 .nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: .12rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--narcisse); }
 .nav__cta { display: none; }
 .header__cta { justify-self: end; min-height: 2.75rem; padding: .6rem 1.15rem; font-size: .93rem; }
+.header__end { justify-self: end; display: flex; align-items: center; gap: .5rem; }
+.lang {
+  display: inline-grid; place-items: center; min-width: 2.75rem; height: 2.75rem; padding: 0 .7rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font: 500 .82rem/1 var(--f-body); letter-spacing: .04em; text-decoration: none; transition: background-color .25s;
+}
+.lang:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.nav__lang { display: none; }
 .burger { display: none; }
 
 @media (max-width: 1060px) {
-  .header__in { grid-template-columns: 1fr auto; }
+  .header__in { grid-template-columns: 1fr auto auto; gap: .5rem; }
+  body.menu-open .header__end { visibility: hidden; }
   .header.is-scrolled .header__in { padding: 0 .3rem 0 1rem; }
   .header__cta { display: none; }
   .burger {

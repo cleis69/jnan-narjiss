@@ -85,36 +85,76 @@ def players(s):
         )
     return re.sub(r"\{\{player:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}", make, s)
 
+# ── Langues ──────────────────────────────────────────────────────────────
+# Le français est à la racine (src/), l'anglais dans en/ (src/en/).
+# Chaque page porte une clé « page: » commune aux deux langues : elle sert au
+# menu, au sélecteur FR / EN et aux balises hreflang.
+LANGS = {
+    "fr": {"src": SRC, "out": ROOT, "prefix": "", "suffix": "", "locale": "fr_FR",
+           "files": {"index": "index.html", "sejours": "sejours.html", "maison": "maison.html",
+                     "agences": "agences.html", "contact": "contact.html"}},
+    "en": {"src": SRC / "en", "out": ROOT / "en", "prefix": "en/", "suffix": ".en", "locale": "en_GB",
+           "files": {"index": "index.html", "sejours": "stays.html", "maison": "the-house.html",
+                     "agences": "agencies.html", "contact": "contact.html"}},
+}
+
+
+def page_url(site, lang, key):
+    f = LANGS[lang]["files"][key]
+    return site + LANGS[lang]["prefix"] + ("" if f == "index.html" else f)
+
+
 def build():
     site = SITE_URL.rstrip("/") + "/"
     u = urlparse(site)
     pages = []
-    head = (PARTS / "head.html").read_text()
-    header = (PARTS / "header.html").read_text()
-    footer = (PARTS / "footer.html").read_text()
-    for src in sorted(SRC.glob("*.html")):
-        raw = src.read_text()
-        m = re.match(r"\s*<!--(.*?)-->\s*", raw, re.S)
-        meta = dict(re.findall(r"^\s*(\w+):\s*(.+?)\s*$", m.group(1), re.M))
-        body = players(conditions(raw[m.end():]))
-        page = meta.get("page", "")
-        h = re.sub(r"\{\{cur:(\w+)\}\}", lambda x: ' aria-current="page"' if x.group(1) == page else "", header)
-        is404 = src.name == "404.html"
-        url = site if src.name == "index.html" else site + src.name
-        # La 404 est servie à n'importe quelle adresse : <base> y rétablit les chemins.
-        base = f'<base href="{u.path}">\n<meta name="robots" content="noindex">\n' if is404 else ""
-        hd = (head.replace("{{title}}", meta["title"]).replace("{{desc}}", meta["desc"])
-                  .replace("{{url}}", url).replace("{{site}}", site).replace("{{base}}", base))
-        if not is404:
-            pages.append(url)
-        out = (
-            '<!doctype html>\n<html lang="fr">\n<head>\n' + hd + "</head>\n"
-            + "<body" + (f' class="{meta["body"]}"' if meta.get("body") else "")
-            + (f' data-bar="{meta["bar"]}"' if meta.get("bar") else "") + ">\n"
-            + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + "</body>\n</html>\n"
-        )
-        (ROOT / src.name).write_text(icons(out))
-        print("✓", src.name)
+    for lang, L in LANGS.items():
+        if not L["src"].is_dir():
+            continue
+        L["out"].mkdir(exist_ok=True)
+        head = (PARTS / "head.html").read_text()
+        header = (PARTS / f"header{L['suffix']}.html").read_text()
+        footer = (PARTS / f"footer{L['suffix']}.html").read_text()
+        other = "en" if lang == "fr" else "fr"
+        for src in sorted(L["src"].glob("*.html")):
+            raw = src.read_text()
+            m = re.match(r"\s*<!--(.*?)-->\s*", raw, re.S)
+            meta = dict(re.findall(r"^\s*(\w+):\s*(.+?)\s*$", m.group(1), re.M))
+            body = players(conditions(raw[m.end():]))
+            page = meta.get("page", "")
+            h = re.sub(r"\{\{cur:(\w+)\}\}", lambda x: ' aria-current="page"' if x.group(1) == page else "", header)
+            is404 = src.name == "404.html"
+            url = site + L["prefix"] + ("" if src.name == "index.html" else src.name)
+            # Lien vers la même page dans l'autre langue (sélecteur + hreflang)
+            alt = ""
+            twin = None
+            if page in L["files"] and page in LANGS[other]["files"] and (LANGS[other]["src"] / LANGS[other]["files"][page]).is_file():
+                twin = page_url(site, other, page)
+                rel = ("en/" if lang == "fr" else "../") + LANGS[other]["files"][page]
+                h = h.replace("{{switch}}", rel.replace("/index.html", "/").replace("../index.html", "../"))
+                alt = (f'<link rel="alternate" hreflang="{lang}" href="{url}">\n'
+                       f'<link rel="alternate" hreflang="{other}" href="{twin}">\n'
+                       f'<link rel="alternate" hreflang="x-default" href="{page_url(site, "fr", page)}">\n')
+            h = h.replace("{{switch}}", "en/" if lang == "fr" else "../")
+            # La 404 est servie à n'importe quelle adresse : <base> y rétablit les chemins.
+            base = f'<base href="{u.path}">\n<meta name="robots" content="noindex">\n' if is404 else ""
+            hd = (head.replace("{{title}}", meta["title"]).replace("{{desc}}", meta["desc"])
+                      .replace("{{url}}", url).replace("{{site}}", site).replace("{{base}}", base)
+                      .replace("{{locale}}", L["locale"]).replace("{{alternates}}", alt))
+            if not is404:
+                pages.append(url)
+            out = (
+                f'<!doctype html>\n<html lang="{lang}">\n<head>\n' + hd + "</head>\n"
+                + "<body" + (f' class="{meta["body"]}"' if meta.get("body") else "")
+                + (f' data-bar="{meta["bar"]}"' if meta.get("bar") else "") + ">\n"
+                + h + '<main id="main">\n' + body.strip() + "\n</main>\n" + footer + "</body>\n</html>\n"
+            )
+            out = icons(out)
+            if lang != "fr":
+                # pages dans en/ : les fichiers communs sont un niveau au-dessus
+                out = re.sub(r'(\b(?:src|href|poster))="assets/', r'\1="../assets/', out)
+            (L["out"] / src.name).write_text(out)
+            print("✓", L["prefix"] + src.name)
 
     today = date.today().isoformat()
     urls = "".join(f"  <url><loc>{x}</loc><lastmod>{today}</lastmod></url>\n" for x in pages)

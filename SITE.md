@@ -44,6 +44,22 @@ python3 outils/build.py
 Ne modifiez pas les `.html` de la racine : ils sont régénérés à chaque build.
 Le build écrit aussi `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll` et, avec un vrai domaine, `CNAME`. L'adresse publique se règle dans `SITE_URL`, en haut de `outils/build.py`.
 
+## Deux langues
+
+| | Français | English |
+|---|---|---|
+| Sources | `src/*.html` | `src/en/*.html` |
+| En-tête / pied | `outils/partials/header.html`, `footer.html` | `header.en.html`, `footer.en.html` |
+| Pages publiées | racine : `sejours.html`, `maison.html`, `agences.html`… | `en/` : `stays.html`, `the-house.html`, `agencies.html`… |
+| Vidéo du héros | présentation de Bouchra en français | sa présentation en anglais |
+| Prix | 1 590 DH | 1,590 MAD |
+
+- Un bouton **EN / FR** dans l’en-tête mène à la même page dans l’autre langue. Les balises `hreflang` indiquent les deux versions à Google.
+- Le JavaScript lit la langue de la page (`<html lang>`) : prix, messages WhatsApp, barre mobile et formulaire sont traduits (dictionnaire en haut de `assets/js/site.js`).
+- Les noms des séjours (Vivre Ourika, Deux Vallées, Vivre l’Atlas autrement) restent en français dans les deux langues : ce sont des noms propres.
+- Les reels « Les cascades », « L’arbouse » et « Le partage » sont en français : la version anglaise l’indique.
+- **Une modification de texte se fait dans les deux langues** : `src/` et `src/en/`. Le générateur fait le reste (`python3 outils/build.py`).
+
 ## Mise en ligne
 
 Première publication : `COMMENCER-ICI.md`. Mises à jour et domaine : `PUBLIER.md`.

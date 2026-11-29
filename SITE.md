@@ -50,11 +50,18 @@ Première publication : `COMMENCER-ICI.md`. Mises à jour et domaine : `PUBLIER.
 
 ## Vidéos
 
-| Fichier | Source | Où |
-|---|---|---|
-| `assets/video/presentation-bouchra.mp4` (720 × 1280, 26 s, 7,3 Mo, montage du 29/11 à 16 h 39) + `.jpg` (affiche) | reel 1 « Le vrai Maroc », `ultravision-videos/jnan-narjiss-reels/renders/` | héros de l’accueil |
+Source : `ultravision-videos/jnan-narjiss-reels/renders/`, **versions sans musique**. Les versions `-musique` utilisent un remix sans licence, réservé à la présentation au client : à ne pas mettre sur le site.
+Toutes en 720 × 1280, avec leur affiche `.jpg` du même nom.
 
-Après un nouveau montage : relancer `outils/video.py` (même nom), puis augmenter le `?v=` du lien dans `src/index.html` et dans `main.css` pour que les navigateurs ne gardent pas l’ancienne version.
+| Fichier | Reel | Où |
+|---|---|---|
+| `presentation-bouchra.mp4` (26 s, 7,3 Mo) | 1 · Le vrai Maroc | héros de l’accueil, muet en boucle, bouton « Écouter » |
+| `reel-les-cascades.mp4` (21 s, 9,4 Mo) | 3 · Les cascades | accueil, section « La vallée, racontée par Bouchra » |
+| `reel-l-arbouse.mp4` (17 s, 6,6 Mo) | 4 · L’arbouse | accueil, même section |
+| `reel-english.mp4` (25 s, 5,8 Mo) | 5 · English | accueil, même section, et page Agences |
+| `reel-le-partage.mp4` (22 s, 5,5 Mo) | 2 · Le partage | La maison |
+
+Les reels ne se chargent qu’au clic, avec le son. Lancer une vidéo met les autres en pause.
 
 La vidéo démarre muette (les sous-titres sont incrustés), se met en pause hors de l’écran, et ne se lance pas si le visiteur a réduit les animations ou active l’économie de données. L’affiche s’affiche à sa place.
 

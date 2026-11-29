@@ -67,11 +67,12 @@ def dimensions(path):
     return 1920, 1080
 
 
-# {{player:assets/video/bouchra.mp4|Lire la vidéo de présentation}}
+# {{player:assets/video/x.mp4|Libellé accessible|Texte du bouton (facultatif)}}
 # → lecteur avec affiche (même nom en .jpg) et bouton de lecture.
 def players(s):
     def make(m):
         src, label = m.group(1), m.group(2)
+        visible = m.group(3) or label
         w, h = dimensions(ROOT / src)
         poster = re.sub(r"\.\w+$", ".jpg", src)
         orient = "portrait" if h > w else "paysage"
@@ -79,10 +80,10 @@ def players(s):
             f'<figure class="player player--{orient}" style="--ar:{w}/{h}">'
             f'<video preload="none" playsinline width="{w}" height="{h}" poster="{poster}">'
             f'<source src="{src}" type="video/mp4"></video>'
-            f'<button class="player__play" type="button" aria-label="{label}">{ICONS["play"]}<span>{label}</span></button>'
+            f'<button class="player__play" type="button" aria-label="{label}">{ICONS["play"]}<span>{visible}</span></button>'
             f"</figure>"
         )
-    return re.sub(r"\{\{player:([^|}]+)\|([^}]+)\}\}", make, s)
+    return re.sub(r"\{\{player:([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}\}", make, s)
 
 def build():
     site = SITE_URL.rstrip("/") + "/"

@@ -398,6 +398,13 @@
       if (p && p.catch) p.catch(function () { fig.classList.toggle("is-playing", false); });
     });
   });
+  // Une seule vidéo sonore à la fois : lancer un reel met les autres en pause.
+  document.addEventListener("play", function (e) {
+    var v = e.target;
+    if (!(v instanceof HTMLVideoElement) || v.muted) return;
+    $$("video").forEach(function (o) { if (o !== v && !o.paused && !o.muted) o.pause(); });
+  }, true);
+
   // Boucle d'ambiance (muette) : lue seulement à l'écran, jamais si le visiteur
   // réduit les animations ou économise ses données.
   var saveData = navigator.connection && navigator.connection.saveData;

@@ -269,7 +269,7 @@ main > section > .wrap, main > section > .cta__in { position: relative; z-index:
 /* halo coloré tiré de l'affiche de la vidéo */
 .hero__glow {
   position: absolute; z-index: -1; top: -10%; right: -15%; width: 75%; height: 120%;
-  background: url("../video/presentation-bouchra.jpg?v=2") center / cover;
+  background: url("../video/presentation-bouchra.jpg?v=3") center / cover;
   filter: blur(90px) saturate(1.4); opacity: .38;
   -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
   mask-image: radial-gradient(closest-side, #000 30%, transparent);
@@ -716,6 +716,7 @@ select {
 }
 .player__play svg { box-sizing: content-box; width: 1.6rem; height: 1.6rem; padding: 1.4rem 1.3rem 1.4rem 1.5rem; border-radius: 50%; background: var(--narcisse); color: var(--ardoise); transition: transform .4s var(--ease); }
 .player__play:hover svg { transform: scale(1.08); }
+.player__play span { padding: .35rem .75rem; border-radius: 999px; background: rgba(15, 43, 37, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .player.is-playing .player__play { opacity: 0; pointer-events: none; }
 @media (max-width: 899px) { .film, .film:has(.player--portrait) { grid-template-columns: 1fr; } .player--portrait { max-width: 24rem; } }
 
@@ -755,6 +756,19 @@ select {
   .gallery3 { display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
   .gallery3::-webkit-scrollbar { display: none; }
   .gallery3 > * { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+/* Bande de reels (accueil) */
+.reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+.reel .player { max-height: none; width: 100%; }
+.reel .player__play span { font-size: .9rem; }
+.reel__cap { margin: 1rem 0 0; color: var(--gris); font-size: .95rem; }
+.reel__cap b { display: block; margin-bottom: .25rem; font: 400 1.35rem/1.2 var(--f-display); color: var(--ardoise); }
+.sec--nuit .player { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7), 0 0 0 1px rgba(238, 240, 234, .12); }
+@media (max-width: 899px) {
+  .reels { display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--gut)); padding: .25rem var(--gut) .75rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut); scrollbar-width: none; }
+  .reels::-webkit-scrollbar { display: none; }
+  .reels > * { flex: 0 0 68%; scroll-snap-align: start; }
 }
 
 /* Apparitions ---------------------------------------------------------------- */

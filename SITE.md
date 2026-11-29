@@ -82,8 +82,10 @@ Toutes en WebP dans `assets/img/`, de 60 à 290 Ko.
 | Origine | Fichiers |
 |---|---|
 | **Générées par IA** (vallée de l’Ourika, illustrations) | `ourika-panorama`, `the-vallee`, `imlil-randonnee`, `aghbalo-village`, `asni-terrasses`, `setti-fatma`, `terrasse-the`, `salon-maison`, `vtt-ourika-ia`, `bahia` |
+| **Photos** (carte mémoire, `DCIM/100MSDCF`, tournage à Setti Fatma, DSC04415 → 04448) | `photo-oued-setti-fatma` (4415), `photo-tajine` (4446), `photo-tajine-detail` (4448, en réserve), `photo-lecture-oued` (4440), `photo-coussins` (4436), `photo-coussins-tapis` (4432), `photo-passerelle` (4426), `photo-terrasses-oued` (4431) |
 | **Vraies images** (extraites des rushes 4K des reels) | `bouchra-terrasse`, `la-tablee`, `oued-coussins`, `oued-cafes`, `montagne-soir`, `passerelle` |
 
+Écartées volontairement : les photos où l’enseigne ou le menu du café apparaissent (le guide des reels demande de ne pas le citer) et celles où des personnes sont reconnaissables.
 Les bandeaux photo des pages intérieures portent la mention « Image d’illustration ». À remplacer par de vraies photos de la maison dès qu’il y en a.
 
 ## Sources du contenu

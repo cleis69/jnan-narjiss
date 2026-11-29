@@ -37,7 +37,15 @@
         <span><span class="logo__name">Jnan Narjiss</span><span class="logo__sub">Aghbalo · vallée de l’Ourika</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="sejours.html">Séjours</a>
+        <div class="nav__group">
+          <a class="nav__top" href="sejours.html">Nos séjours <svg class="nav__caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></a>
+          <div class="nav__drop">
+            <a href="sejours.html#vivre-ourika" style="--c:var(--c1)"><b>Vivre Ourika</b><span>2 jours · 1 nuit · Aghbalo et la vallée</span></a>
+            <a href="sejours.html#deux-vallees" style="--c:var(--c2)"><b>Deux Vallées</b><span>2 jours · 1 nuit · Ourika, Asni, Imlil</span></a>
+            <a href="sejours.html#vivre-l-atlas" style="--c:var(--c3)"><b>Vivre l’Atlas autrement</b><span>4 jours · 3 nuits · séjour signature</span></a>
+            <a class="nav__all" href="sejours.html#comparer">Comparer les trois séjours</a>
+          </div>
+        </div>
         <a href="maison.html" aria-current="page">La maison</a>
         <a href="agences.html">Agences</a>
         <a href="contact.html">Contact</a>
@@ -52,30 +60,58 @@
 <section class="page-head">
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Accueil</a> / La maison</p>
-    <p class="eyebrow">Coopérative touristique · Aghbalo</p>
-    <h1>Une vraie maison, loin des standards hôteliers.</h1>
-    <p class="lead">Jnan Narjiss est une coopérative touristique installée à Aghbalo, au cœur de la vallée de l’Ourika. Elle est le point de départ et de retour de chacun de nos séjours : on y dort, on y mange, on y revient.</p>
+    <div class="page-head__grid">
+      <div>
+        <p class="eyebrow">Coopérative touristique · Aghbalo</p>
+        <h1>Une vraie maison, loin des standards hôteliers.</h1>
+      </div>
+      <div>
+        <p class="lead">Jnan Narjiss est installée à Aghbalo, au cœur de la vallée de l’Ourika. C’est le point de départ et de retour de chaque séjour : on y dort, on y mange, on y revient.</p>
+      </div>
+    </div>
   </div>
+  <figure class="wrap page-band">
+    <div class="ph"><img src="assets/img/the-vallee.webp" alt="Thé à la menthe servi sur une terrasse face à la vallée et aux montagnes" width="1600" height="905" fetchpriority="high"></div>
+    <figcaption>Le thé, face à la vallée. Image d’illustration.</figcaption>
+  </figure>
 </section>
 
-<section class="sec sec--sable">
+<section class="sec">
   <div class="wrap split">
-    <div class="ph reveal"><img src="assets/img/vallee-ourika.jpg" alt="La vallée de l’Ourika au pied des montagnes" width="680" height="768" loading="lazy"></div>
+    <div class="ph reveal"><img src="assets/img/salon-maison.webp" alt="Salon traditionnel avec banquettes et coussins tissés, fenêtre ouverte sur la vallée" width="960" height="1192" loading="lazy"></div>
     <div>
       <p class="eyebrow reveal">Vivre · Rencontrer · Partager</p>
       <h2 class="h2 reveal" data-d="1">Un seul groupe à la fois.</h2>
       <p class="lead reveal" data-d="2" style="margin-top:1.5rem">La maison accueille de 2 à 6 voyageurs, jamais plus, et jamais deux groupes en même temps.</p>
-      <p class="reveal" data-d="2">Ce choix change tout : le rythme se cale sur le vôtre, les repas se prennent ensemble, les conversations ont le temps de commencer. Sur le séjour de quatre jours, les trois nuits se passent dans la même maison — pas de valise à refaire chaque soir.</p>
-      <div class="boxed reveal" data-d="3">« Une immersion ancrée dans son territoire. »</div>
+      <p class="reveal" data-d="2">Ce choix change tout : le rythme se cale sur le vôtre, les repas se prennent ensemble, les conversations ont le temps de commencer. Sur le séjour de quatre jours, les trois nuits se passent dans la même maison : pas de valise à refaire chaque soir.</p>
+      <div class="boxed reveal" data-d="3">« Un Maroc qu’on ne visite pas, mais que l’on vit. »<span class="fine" style="display:block;margin-top:.5rem;font-family:var(--f-body)">Bouchra</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec manif">
+<section class="sec sec--menthe">
   <div class="wrap">
-    <p class="eyebrow reveal" style="justify-content:center">Notre façon de faire</p>
-    <h2 class="h2 reveal" data-d="1">Une personne + un lieu + un geste.</h2>
-    <p class="manif__foot reveal" data-d="2" style="margin-top:1.5rem">Chaque moment d’un séjour réunit quelqu’un qui vit ici, un endroit qui compte pour lui, et un geste qu’il partage : servir le thé, préparer les msemen, montrer un sentier. On n’empile pas les visites, on raconte une vallée.</p>
+    <div class="sec__head sec__head--split">
+      <div>
+        <p class="eyebrow reveal">Notre façon de faire</p>
+        <h2 class="h2 reveal" data-d="1">Une personne, un lieu, un geste.</h2>
+      </div>
+      <p class="muted reveal" data-d="2">Chaque moment d’un séjour réunit quelqu’un qui vit ici, un endroit qui compte pour lui, et un geste qu’il partage. On n’empile pas les visites, on raconte une vallée.</p>
+    </div>
+    <div class="gallery3">
+      <figure class="reveal">
+        <div class="ph"><img src="assets/img/bouchra-terrasse.webp" alt="Bouchra sur la terrasse de Jnan Narjiss, la vallée derrière elle" width="900" height="1601" loading="lazy" style="object-position:50% 35%"></div>
+        <figcaption><b>Une personne</b>Bouchra, des familles, un guide. Des prénoms, pas des prestataires.</figcaption>
+      </figure>
+      <figure class="reveal" data-d="1">
+        <div class="ph"><img src="assets/img/oued-coussins.webp" alt="Coussins et tables basses au bord de l’oued" width="900" height="1601" loading="lazy"></div>
+        <figcaption><b>Un lieu</b>Une terrasse d’Aghbalo, le bord de l’oued, un sentier vers Imlil.</figcaption>
+      </figure>
+      <figure class="reveal" data-d="2">
+        <div class="ph"><img src="assets/img/la-tablee.webp" alt="Une tablée partage un tajine et des pains" width="900" height="1601" loading="lazy" style="object-position:50% 65%"></div>
+        <figcaption><b>Un geste</b>Servir le thé, préparer les msemen, partager le tajine.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -85,7 +121,7 @@
       <p class="eyebrow reveal">Nos engagements</p>
       <h2 class="h2 reveal" data-d="1" style="max-width:20ch">Un tourisme qui reste dans la vallée.</h2>
     </div>
-    <div class="why" style="--rouille:var(--argile)">
+    <div class="why">
       <div class="why__item reveal"><h3>Des familles rémunérées</h3><p class="muted">Les familles qui accueillent nos voyageurs sont rémunérées équitablement pour leur accueil, leur temps et leur savoir-faire.</p></div>
       <div class="why__item reveal" data-d="1"><h3>Le soutien local</h3><p class="muted">Une coopérative ancrée à Aghbalo, qui fait vivre les habitants de l’Ourika, d’Asni et d’Imlil.</p></div>
       <div class="why__item reveal" data-d="2"><h3>Le patrimoine préservé</h3><p class="muted">Petits groupes, marche plutôt que circuits motorisés, respect des villages : préserver le patrimoine naturel et culturel.</p></div>
@@ -95,31 +131,33 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec__head">
-      <p class="eyebrow reveal">Le territoire</p>
-      <h2 class="h2 reveal" data-d="1">Quatre lieux, un même fil.</h2>
+    <div class="sec__head sec__head--split">
+      <div>
+        <p class="eyebrow reveal">Le territoire</p>
+        <h2 class="h2 reveal" data-d="1">Trois vallées, un même fil.</h2>
+      </div>
+      <p class="muted reveal" data-d="2">Et Marrakech, au jour 3 du séjour signature : le palais Bahia, les souks et la médina.</p>
     </div>
     <div class="packs">
-      <article class="pack reveal">
-        <div class="ph"><img src="assets/img/vallee-ourika.jpg" alt="La rivière de l’Ourika" width="680" height="768" loading="lazy"></div>
+      <article class="pack pack--c reveal" style="--c:var(--c1)">
+        <div class="ph"><img src="assets/img/setti-fatma.webp" alt="Cascade dans la vallée de l’Ourika" width="960" height="1192" loading="lazy"></div>
         <div class="pack__body"><p class="pack__meta">La base</p><h3>Aghbalo &amp; l’Ourika</h3><p class="pack__route">Le village de la maison, la rivière, les sentiers doux de la vallée.</p></div>
       </article>
-      <article class="pack pack--rouille reveal" data-d="1">
-        <div class="ph"><img src="assets/img/asni-villages.jpg" alt="Champs en terrasses à Asni" width="588" height="356" loading="lazy"></div>
+      <article class="pack pack--c reveal" data-d="1" style="--c:var(--c2)">
+        <div class="ph"><img src="assets/img/asni-terrasses.webp" alt="Cultures en terrasses dans la vallée d’Asni" width="960" height="1192" loading="lazy"></div>
         <div class="pack__body"><p class="pack__meta">La terre</p><h3>Asni</h3><p class="pack__route">Une vallée agricole, ses familles, un thé et un déjeuner partagés.</p></div>
       </article>
-      <article class="pack pack--atlas reveal" data-d="2">
-        <div class="ph"><img src="assets/img/imlil-sommets.jpg" alt="Sommets au-dessus d’Imlil" width="588" height="356" loading="lazy"></div>
+      <article class="pack pack--c reveal" data-d="2" style="--c:var(--c3)">
+        <div class="ph"><img src="assets/img/imlil-randonnee.webp" alt="Randonneurs au-dessus d’Imlil, sommets enneigés au loin" width="1600" height="905" loading="lazy" style="object-position:32% 50%"></div>
         <div class="pack__body"><p class="pack__meta">La montagne</p><h3>Imlil</h3><p class="pack__route">La porte de la haute montagne, à découvrir avec un guide local.</p></div>
       </article>
     </div>
-    <p class="muted reveal" style="margin-top:2rem">Et Marrakech, au jour 3 du séjour signature : le palais Bahia, les souks et la médina.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="cta__in">
-    <div class="cta__media"><img src="assets/img/the-verse.jpg" alt="" width="620" height="680" loading="lazy"></div>
+    <div class="cta__media"><img src="assets/img/montagne-soir.webp" alt="" width="900" height="1601" loading="lazy" style="object-position:50% 30%"></div>
     <div class="cta__body">
       <h2 class="h2">Venez vivre l’Atlas autrement.</h2>
       <p>Deux jours ou quatre, en groupe privé. Choisissez votre séjour, on s’occupe du reste.</p>

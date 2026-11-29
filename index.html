@@ -37,7 +37,15 @@
         <span><span class="logo__name">Jnan Narjiss</span><span class="logo__sub">Aghbalo · vallée de l’Ourika</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="sejours.html">Séjours</a>
+        <div class="nav__group">
+          <a class="nav__top" href="sejours.html">Nos séjours <svg class="nav__caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></a>
+          <div class="nav__drop">
+            <a href="sejours.html#vivre-ourika" style="--c:var(--c1)"><b>Vivre Ourika</b><span>2 jours · 1 nuit · Aghbalo et la vallée</span></a>
+            <a href="sejours.html#deux-vallees" style="--c:var(--c2)"><b>Deux Vallées</b><span>2 jours · 1 nuit · Ourika, Asni, Imlil</span></a>
+            <a href="sejours.html#vivre-l-atlas" style="--c:var(--c3)"><b>Vivre l’Atlas autrement</b><span>4 jours · 3 nuits · séjour signature</span></a>
+            <a class="nav__all" href="sejours.html#comparer">Comparer les trois séjours</a>
+          </div>
+        </div>
         <a href="maison.html">La maison</a>
         <a href="agences.html">Agences</a>
         <a href="contact.html">Contact</a>
@@ -91,9 +99,9 @@
         <div class="pax">
           <span class="pax__label" id="pax-l">Vous êtes combien ?</span>
           <div class="pax__group" role="group" aria-labelledby="pax-l">
-            <button type="button" data-pax="2" aria-pressed="true">2</button>
+            <button type="button" data-pax="2" aria-pressed="false">2</button>
             <button type="button" data-pax="4" aria-pressed="false">4</button>
-            <button type="button" data-pax="6" aria-pressed="false">6</button>
+            <button type="button" data-pax="6" aria-pressed="true">6</button>
           </div>
         </div>
         <div class="guide" role="group" aria-label="Vous cherchez">
@@ -107,28 +115,28 @@
 
     <div class="cards">
       <article class="card card--1 reveal" data-card="1">
-        <div class="ph"><img src="assets/img/vtt-ourika.jpg" alt="Cyclistes sur un chemin de la vallée de l’Ourika" width="322" height="184" loading="lazy"></div>
+        <div class="ph"><img src="assets/img/vtt-ourika-ia.webp" alt="À VTT sur un chemin au bord de l’Ourika" width="1200" height="900" loading="lazy" style="object-position:28% 50%"></div>
         <div class="card__body">
           <p class="card__meta">2 jours · 1 nuit</p>
           <h3><a href="sejours.html#vivre-ourika">Vivre Ourika</a></h3>
           <p class="card__route">Aghbalo, vallée de l’Ourika</p>
           <p class="card__line">Nature, VTT accompagné et rencontres, autour de la maison.</p>
           <div class="card__price">
-            <p class="price"><small>Par personne · <span data-pax-label>2 voyageurs</span></small><strong data-prices="1590,1090,890">1 590 DH</strong></p>
+            <p class="price"><small>Par personne · <span data-pax-label>6 voyageurs</span></small><strong data-prices="1590,1090,890">890 DH</strong></p>
             <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
       </article>
 
       <article class="card card--2 reveal" data-d="1" data-card="2">
-        <div class="ph"><img src="assets/img/village-deux-vallees.jpg" alt="Village en pisé au pied des sommets enneigés" width="304" height="188" loading="lazy"></div>
+        <div class="ph"><img src="assets/img/imlil-randonnee.webp" alt="Randonneurs au-dessus d’Imlil, sommets enneigés au loin" width="1600" height="905" loading="lazy" style="object-position:32% 50%"></div>
         <div class="card__body">
           <p class="card__meta">2 jours · 1 nuit</p>
           <h3><a href="sejours.html#deux-vallees">Deux Vallées</a></h3>
           <p class="card__route">Ourika · Asni · Imlil</p>
           <p class="card__line">Un moment en famille à Asni, puis la marche vers les villages d’Imlil.</p>
           <div class="card__price">
-            <p class="price"><small>Par personne · <span data-pax-label>2 voyageurs</span></small><strong data-prices="3190,1790,1390">3 190 DH</strong></p>
+            <p class="price"><small>Par personne · <span data-pax-label>6 voyageurs</span></small><strong data-prices="3190,1790,1390">1 390 DH</strong></p>
             <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
@@ -136,14 +144,14 @@
 
       <article class="card card--3 reveal" data-d="2" data-card="3">
         <span class="card__badge">Séjour signature</span>
-        <div class="ph"><img src="assets/img/marrakech-medina.jpg" alt="La Koutoubia de Marrakech au coucher du soleil" width="330" height="178" loading="lazy"></div>
+        <div class="ph"><img src="assets/img/montagne-soir.webp" alt="Sommet du Haut Atlas dans la lumière du soir" width="900" height="1601" loading="lazy" style="object-position:50% 28%"></div>
         <div class="card__body">
           <p class="card__meta">4 jours · 3 nuits</p>
           <h3><a href="sejours.html#vivre-l-atlas">Vivre l’Atlas autrement</a></h3>
           <p class="card__route">Ourika · Asni · Imlil · Marrakech</p>
           <p class="card__line">De la montagne à la médina, trois nuits dans la même maison.</p>
           <div class="card__price">
-            <p class="price"><small>Par personne · <span data-pax-label>2 voyageurs</span></small><strong data-prices="5990,3490,2790">5 990 DH</strong></p>
+            <p class="price"><small>Par personne · <span data-pax-label>6 voyageurs</span></small><strong data-prices="5990,3490,2790">2 790 DH</strong></p>
             <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </div>
@@ -162,7 +170,7 @@
   <i class="tp" style="--x:3%;--y:45%;--xm:3%"></i>
   <div class="wrap">
     <p class="eyebrow reveal">Notre façon de voyager</p>
-    <p class="statement reveal">Chaque moment réunit <span class="pill"><img src="assets/img/cuisine-locale.jpg" alt="" width="204" height="120" loading="lazy"></span> une personne, <span class="pill"><img src="assets/img/villages.jpg" alt="" width="194" height="120" loading="lazy"></span> un lieu et <span class="pill"><img src="assets/img/moments-partages.jpg" alt="" width="192" height="120" loading="lazy"></span> un geste.</p>
+    <p class="statement reveal">Chaque moment réunit <span class="pill"><img src="assets/img/bouchra-terrasse.webp" alt="" width="900" height="1601" loading="lazy" style="object-position:50% 30%"></span> une personne, <span class="pill"><img src="assets/img/aghbalo-village.webp" alt="" width="960" height="1192" loading="lazy"></span> un lieu et <span class="pill"><img src="assets/img/terrasse-the.webp" alt="" width="960" height="1192" loading="lazy" style="object-position:50% 80%"></span> un geste.</p>
     <div class="trio">
       <div class="reveal"><h3>Une personne</h3><p>Une hôtesse, un guide, une famille d’Asni. Des prénoms, pas des prestataires.</p></div>
       <div class="reveal" data-d="1"><h3>Un lieu</h3><p>Une terrasse d’Aghbalo, un champ en terrasses, un sentier vers Imlil.</p></div>
@@ -246,7 +254,7 @@
           <p>Temps calme, préparation des msemen et du thé, et un dernier partage.</p>
         </article>
         <div class="story__end">
-          <p class="price"><small>Par personne · <span data-pax-label>2 voyageurs</span></small><strong data-prices="5990,3490,2790">5 990 DH</strong></p>
+          <p class="price"><small>Par personne · <span data-pax-label>6 voyageurs</span></small><strong data-prices="5990,3490,2790">2 790 DH</strong></p>
           <a class="btn btn--narcisse" href="sejours.html#vivre-l-atlas">Voir le séjour complet <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
@@ -315,7 +323,7 @@
 <section class="cta">
   <i class="tp" style="--x:50%;--y:clamp(3rem,7vw,6rem)"></i>
   <div class="cta__in">
-    <div class="cta__media"><img src="assets/img/haut-atlas-soir.jpg" alt="" width="560" height="400" loading="lazy"></div>
+    <div class="cta__media"><img src="assets/img/passerelle.webp" alt="" width="900" height="1601" loading="lazy" style="object-position:50% 45%"></div>
     <div class="cta__body">
       <h2 class="h2 reveal">Dites-nous combien vous êtes, et quand vous venez.</h2>
       <p class="reveal" data-d="1">On construit le séjour avec vous, sur WhatsApp.</p>

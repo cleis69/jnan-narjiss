@@ -11,7 +11,15 @@
         <span><span class="logo__name">Jnan Narjiss</span><span class="logo__sub">Aghbalo · vallée de l’Ourika</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="sejours.html"{{cur:sejours}}>Séjours</a>
+        <div class="nav__group">
+          <a class="nav__top" href="sejours.html"{{cur:sejours}}>Nos séjours <svg class="nav__caret" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></a>
+          <div class="nav__drop">
+            <a href="sejours.html#vivre-ourika" style="--c:var(--c1)"><b>Vivre Ourika</b><span>2 jours · 1 nuit · Aghbalo et la vallée</span></a>
+            <a href="sejours.html#deux-vallees" style="--c:var(--c2)"><b>Deux Vallées</b><span>2 jours · 1 nuit · Ourika, Asni, Imlil</span></a>
+            <a href="sejours.html#vivre-l-atlas" style="--c:var(--c3)"><b>Vivre l’Atlas autrement</b><span>4 jours · 3 nuits · séjour signature</span></a>
+            <a class="nav__all" href="sejours.html#comparer">Comparer les trois séjours</a>
+          </div>
+        </div>
         <a href="maison.html"{{cur:maison}}>La maison</a>
         <a href="agences.html"{{cur:agences}}>Agences</a>
         <a href="contact.html"{{cur:contact}}>Contact</a>

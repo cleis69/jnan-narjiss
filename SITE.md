@@ -15,7 +15,7 @@ Seules les polices Google (Newsreader, Hanken Grotesk) se chargent en ligne. San
 | `contact.html` | Formulaire de demande, envoyé tout prêt sur WhatsApp ou par e-mail |
 
 **Conversion :** tous les boutons mènent à WhatsApp (+212 624 487 810).
-Le sélecteur **2 / 4 / 6 voyageurs** met à jour les prix et pré-remplit le message WhatsApp, et le choix est mémorisé d'une page à l'autre.
+Le sélecteur **2 / 4 / 6 voyageurs** (6 par défaut) met à jour les prix et pré-remplit le message WhatsApp, et le choix est mémorisé d'une page à l'autre.
 Sur mobile, une **barre de réservation** reste en bas de l'écran. Sur la page Séjours, elle affiche le séjour en cours de lecture et son prix.
 
 ## Direction visuelle : « Un même fil »
@@ -65,6 +65,17 @@ python3 outils/video.py ~/chemin/video.mp4 nom --max 1280 --affiche 5.6
 Le générateur sait aussi afficher un bloc seulement si un fichier existe (`<!--if:assets/video/x.mp4--> … <!--else--> … <!--endif-->`) et poser un lecteur (`{{player:assets/video/x.mp4|Libellé du bouton}}`).
 
 **Avant la mise en ligne publique** (voir `GUIDE.md` des reels) : accord des personnes reconnaissables dans la vidéo, notamment le grillardin et le serveur.
+
+## Images
+
+Toutes en WebP dans `assets/img/`, de 60 à 290 Ko.
+
+| Origine | Fichiers |
+|---|---|
+| **Générées par IA** (vallée de l’Ourika, illustrations) | `ourika-panorama`, `the-vallee`, `imlil-randonnee`, `aghbalo-village`, `asni-terrasses`, `setti-fatma`, `terrasse-the`, `salon-maison`, `vtt-ourika-ia`, `bahia` |
+| **Vraies images** (extraites des rushes 4K des reels) | `bouchra-terrasse`, `la-tablee`, `oued-coussins`, `oued-cafes`, `montagne-soir`, `passerelle` |
+
+Les bandeaux photo des pages intérieures portent la mention « Image d’illustration ». À remplacer par de vraies photos de la maison dès qu’il y en a.
 
 ## Sources du contenu
 

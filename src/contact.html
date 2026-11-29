@@ -7,9 +7,13 @@ bar: off
 <section class="page-head" style="padding-bottom:1rem">
   <div class="wrap">
     <p class="crumbs"><a href="index.html">Accueil</a> / Contact</p>
-    <p class="eyebrow">Demande de séjour</p>
-    <h1>Parlons de votre séjour.</h1>
-    <p class="lead">Remplissez ces quelques champs : votre message part tout prêt sur WhatsApp ou par e-mail. Aucune donnée n’est enregistrée sur ce site.</p>
+    <div class="page-head__grid">
+      <div>
+        <p class="eyebrow">Demande de séjour</p>
+        <h1>Parlons de votre séjour.</h1>
+      </div>
+      <p class="lead">Quelques champs, et votre message part tout prêt sur WhatsApp ou par e-mail. Aucune donnée n’est enregistrée sur ce site.</p>
+    </div>
   </div>
 </section>
 
@@ -83,7 +87,12 @@ bar: off
       </div>
     </form>
 
-    <aside class="contact-card">
+    <aside>
+    <figure class="contact-photo">
+      <div class="ph"><img src="assets/img/bouchra-terrasse.webp" alt="Bouchra sur la terrasse de Jnan Narjiss" width="900" height="1601" loading="lazy" style="object-position:50% 32%"></div>
+      <figcaption>Bouchra, sur la terrasse de Jnan Narjiss.</figcaption>
+    </figure>
+    <div class="contact-card">
       <h2>Coopérative touristique Jnan Narjiss</h2>
       <dl>
         <div><dt>Adresse</dt><dd>Aghbalo — Vallée de l’Ourika<br>Asni · Haut Atlas, Maroc</dd></div>
@@ -92,6 +101,7 @@ bar: off
         <div><dt>Bon à savoir</dt><dd class="muted">Réservation recommandée à J-7. Acompte de 30 % à la réservation, solde à J-7.</dd></div>
       </dl>
       <p style="margin:1.5rem 0 0"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Aghbalo%20Ourika%20Maroc" target="_blank" rel="noopener">Voir Aghbalo sur la carte {{icon:arrow}}</a></p>
+    </div>
     </aside>
   </div>
 </section>

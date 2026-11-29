@@ -55,7 +55,7 @@
   /* Prix selon le nombre de voyageurs -------------------------------------- */
   function readPax() {
     try { var v = parseInt(localStorage.getItem(PAX_KEY), 10); if (PAX.indexOf(v) > -1) return v; } catch (e) {}
-    return 2;
+    return 6;
   }
   function savePax(v) { try { localStorage.setItem(PAX_KEY, String(v)); } catch (e) {} }
   var prices = function (el) { return el.dataset.prices.split(",").map(Number); };

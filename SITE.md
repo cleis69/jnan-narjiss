@@ -23,7 +23,9 @@ Sur mobile, une **barre de réservation** reste en bas de l'écran. Sur la page 
 | | |
 |---|---|
 | Couleurs | jade `#173f37` (la vallée), neige `#eef0ea` (fond), narcisse `#f2b71f` (accent, le « narjiss » du nom), ardoise `#141c1a` (texte) |
-| Polices | Gloock (titres), Onest (texte), Martian Mono (durées, prix, étiquettes) |
+| Polices | Gambetta (titres, avec sa vraie italique) et Switzer (texte, étiquettes, prix), chargées depuis Fontshare, gratuites pour un usage commercial |
+| En-tête | transparent sur le héros, devient une capsule flottante au défilement. Bouton « Réserver » toujours visible sur ordinateur |
+| Héros | titre sur trois lignes, puis l’horizon de l’Atlas (la crête panoramique) qui sort du vert. C’est aussi l’emplacement de la future vidéo d’ambiance |
 | Signature | un fil jaune qui se dessine au défilement de l'accueil et passe derrière les cartes, comme un fil de tissage |
 | Carte | le séjour signature tracé jour après jour sur un schéma (Aghbalo, Asni, Imlil, Marrakech), pas à l'échelle |
 
@@ -45,6 +47,25 @@ Le build écrit aussi `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll` et, a
 ## Mise en ligne
 
 Première publication : `COMMENCER-ICI.md`. Mises à jour et domaine : `PUBLIER.md`.
+
+## Vidéos
+
+Deux emplacements sont prêts sur l’accueil. Ils restent invisibles tant que le fichier n’existe pas :
+
+| Fichier | Ce qui apparaît |
+|---|---|
+| `assets/video/bouchra.mp4` | section « Rencontrez Bouchra » : lecteur avec affiche, son, lecture au clic (format vertical ou horizontal détecté tout seul) |
+| `assets/video/hero.mp4` | boucle muette dans l’horizon du héros, à la place du panorama |
+
+Pour préparer une vidéo (compression, affiche) :
+
+```bash
+python3 outils/video.py ~/Downloads/presentation-bouchra.mov bouchra
+python3 outils/video.py ~/Downloads/rushes.mov hero --boucle --debut 4 --duree 12
+python3 outils/build.py
+```
+
+La boucle du héros ne se lance pas si le visiteur a réduit les animations ou active l’économie de données.
 
 ## Sources du contenu
 

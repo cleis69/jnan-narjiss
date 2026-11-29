@@ -351,6 +351,32 @@
     });
   }
 
+  /* Vidéos ------------------------------------------------------------------ */
+  // Lecteur : la vidéo ne se charge qu'au clic, puis passe aux commandes natives.
+  $$(".player").forEach(function (fig) {
+    var v = $("video", fig), btn = $(".player__play", fig);
+    if (!v || !btn) return;
+    btn.addEventListener("click", function () {
+      v.controls = true;
+      fig.classList.add("is-playing");
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { fig.classList.toggle("is-playing", false); });
+    });
+  });
+  // Boucle d'ambiance (muette) : lue seulement à l'écran, jamais si le visiteur
+  // réduit les animations ou économise ses données.
+  var saveData = navigator.connection && navigator.connection.saveData;
+  $$("video[data-autoplay]").forEach(function (v) {
+    if (reduce || saveData) { v.autoplay = false; v.pause(); return; }
+    if (!("IntersectionObserver" in window)) { v.play(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.1 }).observe(v);
+  });
+
   /* Année ------------------------------------------------------------------ */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
